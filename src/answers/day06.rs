@@ -9,16 +9,12 @@ fn parse(contents: String) -> Input {
     contents
 }
 
-fn part1(input: &Input) -> i32 {
-    let result = 0; // so rust shuts up
-
-    result
+fn part1(_input: &Input) -> i32 {
+    0
 }
 
-fn part2(input: &Input) -> i32 {
-    let result = 0; // so rust shuts up
-
-    result
+fn part2(_input: &Input) -> i32 {
+    0
 }
 
 pub fn answer() -> Result<(), io::Error>{

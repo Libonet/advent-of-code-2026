@@ -1,24 +1,43 @@
+use std::collections::HashMap;
 use std::{fs::read_to_string, io};
 use std::time::Instant;
 
-type Input = String;
+type Input = Vec<usize>;
 
 const DAY: usize = 1;
 
 fn parse(contents: String) -> Input {
-    contents
+    contents.lines()
+        .map(|line| line.trim().parse().unwrap())
+        .collect()
 }
 
-fn part1(input: &Input) -> i32 {
-    let result = 0; // so rust shuts up
+fn part1(input: &Input) -> usize {
+    let mut apps = HashMap::new();
 
-    result
+    for val in input {
+        apps.entry(*val)
+            .and_modify(|appears| *appears += 1)
+            .or_insert(1);
+    }
+
+    let mut apps: Vec<(usize, usize)> = apps.into_iter().collect();
+    apps.sort_by_key(|(_,appears)| *appears);
+    apps.into_iter().rev().take(3).map(|(id,_)| id).reduce(|acc, e| acc * e).unwrap()
 }
 
-fn part2(input: &Input) -> i32 {
-    let result = 0; // so rust shuts up
+fn part2(input: &Input) -> usize {
+    let mut apps = HashMap::new();
 
-    result
+    for val in input {
+        apps.entry(*val)
+            .and_modify(|appears| *appears += 1)
+            .or_insert(1);
+    }
+
+    let mut apps: Vec<(usize, usize)> = apps.into_iter().collect();
+    apps.sort_by_key(|(_,appears)| *appears);
+    apps.into_iter().take(3).map(|(id,_)| id).reduce(|acc, e| acc * e).unwrap()
 }
 
 pub fn answer() -> Result<(), io::Error>{
@@ -49,12 +68,33 @@ mod tests {
 
     #[test]
     fn test_part1() {
-        let contents = "";
+        let contents = "\
+57
+57
+55
+57
+76
+78
+57
+45
+43
+78
+43
+76
+43
+78
+57
+45
+57
+76
+43
+43
+76";
 
         let input = parse(contents.to_string());
 
         let res = part1(&input);
 
-        assert_eq!(res, 0);
+        assert_eq!(res, 186276);
     }
 }
