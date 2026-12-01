@@ -5,6 +5,22 @@ type Input = String;
 
 const DAY: usize = 1;
 
+fn parse(contents: String) -> Input {
+    contents
+}
+
+fn part1(input: &Input) -> i32 {
+    let result = 0; // so rust shuts up
+
+    result
+}
+
+fn part2(input: &Input) -> i32 {
+    let result = 0; // so rust shuts up
+
+    result
+}
+
 pub fn answer() -> Result<(), io::Error>{
     let contents = read_to_string(format!("inputs/day{:02}", DAY))?;
     
@@ -25,22 +41,6 @@ pub fn answer() -> Result<(), io::Error>{
     println!("Time taken: {:.2?}", elapsed);
 
     Ok(())
-}
-
-fn parse(contents: String) -> Input {
-    contents
-}
-
-fn part1(input: &Input) -> i32 {
-    let result = 0; // so rust shuts up
-
-    result
-}
-
-fn part2(input: &Input) -> i32 {
-    let result = 0; // so rust shuts up
-
-    result
 }
 
 #[cfg(test)]
