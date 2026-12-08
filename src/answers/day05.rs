@@ -90,24 +90,25 @@ fn part1(input: &Input) -> i32 {
 }
 
 fn part2(input: &Input) -> i32 {
-    let mut vals = HashSet::new();
+    let mut known = HashSet::new();
     let mut candidates = Vec::new();
-    let mut test = |op: &Ops,state| {
+    let mut test = |op: &Ops,state,candidates: &mut Vec<i32>| {
         let res = op.exec(state);
-        if res <= 9999 {
-            vals.insert(res);
+        if res <= 9999 && known.insert(res) {
             candidates.push(res);
         }
     };
     for op in input {
-        test(op,0);
+        test(op,0,&mut candidates);
     }
 
     while let Some(st) = candidates.pop() {
-        
+        for op in input {
+            test(op,st,&mut candidates);
+        }
     }
 
-    0
+    known.iter().sum()
 }
 
 pub fn answer() -> Result<(), io::Error>{
@@ -145,5 +146,16 @@ mod tests {
         let res = part1(&input);
 
         assert_eq!(res, 4268);
+    }
+
+    #[test]
+    fn test_part2() {
+        let contents = "[9] [*9] [/2] [1->9] [oct] [bksp]";
+
+        let input = parse(contents.to_string());
+
+        let res = part2(&input);
+
+        assert_eq!(res, 35332647);
     }
 }
